@@ -9,55 +9,40 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c1a17'/%3E%3Cpath d='M9 21l4-5 4 3 6-8' stroke='%23a8c9b4' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
-  /* Warm editorial base */
   --paper:#f4f1ea;
   --surface:#ffffff;
   --surface-2:#faf8f3;
-
-  /* Ink */
   --ink:#1c1a17;
   --ink-2:#3d3832;
   --ink-3:#6b655c;
   --muted:#8b857b;
-
-  /* Lines */
   --line:#e6e1d7;
   --line-2:#d4cec1;
-
-  /* Accent — deep forest */
   --accent:#2b5946;
   --accent-hover:#214436;
   --accent-soft:#e8f0eb;
   --accent-line:#c5d9cc;
   --accent-ink:#193a2a;
-
-  /* Semantic */
   --danger:#a23c33;
   --danger-soft:#f7e9e6;
   --danger-line:#ecd0cb;
-
   --warn:#96621a;
   --warn-soft:#f8eedb;
   --warn-line:#ecd7ac;
-
   --info:#455466;
   --info-soft:#e9edf1;
   --info-line:#cfd7df;
-
-  /* Elevation */
   --shadow-sm:0 1px 2px rgba(28,26,23,.05);
   --shadow-md:0 4px 16px rgba(28,26,23,.06);
   --shadow-modal:0 24px 80px rgba(28,26,23,.28);
-
-  /* Type */
   --font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--paper);color:var(--ink);font:14px/1.5 var(--font);-webkit-font-smoothing:antialiased}
-button,input,select,textarea{font:inherit}
+body{background:var(--paper);color:var(--ink);font:14px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;-webkit-tap-highlight-color:transparent}
 button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:650;transition:background-color .12s ease,border-color .12s ease,color .12s ease}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -72,6 +57,11 @@ button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:6
 .brand{font-weight:800;font-size:18px;letter-spacing:-.03em}
 .brand span{color:#a8c9b4}
 .top small{color:#9a948a;font-size:12px;letter-spacing:.01em}
+.topright{display:flex;align-items:center;gap:12px}
+.accountchip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);color:#f4f1ea;border:1px solid rgba(255,255,255,.16);padding:5px 10px 5px 5px;border-radius:999px;font-size:12.5px;font-weight:650;max-width:220px}
+.accountchip:hover{background:rgba(255,255,255,.14)}
+.avatar{width:28px;height:28px;border-radius:50%;background:#a8c9b4;color:#193a2a;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;letter-spacing:.02em;flex:none}
+.acctname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .wrap{max-width:1180px;margin:26px auto;padding:0 18px}
 .toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
@@ -159,8 +149,9 @@ tbody tr.overdue td.cell-due{color:var(--danger);font-weight:650}
 /* ---------- Modal ---------- */
 .modalback{position:fixed;inset:0;background:rgba(28,26,23,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:40;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .modalback.show{display:flex}
-.modal{width:min(680px,100%);max-height:92vh;overflow:auto;background:var(--surface);border-radius:16px;box-shadow:var(--shadow-modal);border:1px solid var(--line)}
-.modalhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+#recoveryModal{z-index:70}
+.modal{width:min(680px,100%);max-height:92vh;overflow:auto;background:var(--surface);border-radius:16px;box-shadow:var(--shadow-modal);border:1px solid var(--line);outline:none}
+.modalhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:var(--surface);z-index:2;border-radius:16px 16px 0 0}
 .modalhead h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.02em}
 .modalbody{padding:20px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -170,7 +161,7 @@ tbody tr.overdue td.cell-due{color:var(--danger);font-weight:650}
 .group input,.group select,.group textarea{width:100%;border:1px solid var(--line-2);border-radius:8px;padding:10px 11px;background:var(--surface);color:var(--ink);font-size:13px}
 .group textarea{min-height:76px;resize:vertical}
 .group input:focus,.group select:focus,.group textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.modalfoot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;background:var(--surface-2)}
+.modalfoot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;background:var(--surface-2);border-radius:0 0 16px 16px}
 .hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
 
 /* ---------- Drawer ---------- */
@@ -195,12 +186,53 @@ tbody tr.overdue td.cell-due{color:var(--danger);font-weight:650}
 .timeline b{color:var(--ink-2);font-weight:700}
 
 /* ---------- Toast ---------- */
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#f4f1ea;padding:11px 16px;border-radius:10px;display:none;z-index:60;gap:12px;align-items:center;box-shadow:0 12px 32px rgba(0,0,0,.25);max-width:calc(100vw - 32px);border:1px solid rgba(255,255,255,.08);font-size:13px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#f4f1ea;padding:11px 16px;border-radius:10px;display:none;z-index:90;gap:12px;align-items:center;box-shadow:0 12px 32px rgba(0,0,0,.25);max-width:calc(100vw - 32px);border:1px solid rgba(255,255,255,.08);font-size:13px}
 .toast.show{display:flex}
 .toast button{background:var(--surface);color:var(--ink);padding:5px 11px;font-size:12px;border-radius:6px}
 .toast button:hover{background:var(--surface-2)}
 
 .printonly{display:none}
+
+/* ---------- Auth screen ---------- */
+.authscreen{position:fixed;inset:0;z-index:80;background:var(--paper);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;overflow:auto}
+.authscreen.show{display:flex}
+.authcard{width:min(430px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-md);padding:26px 24px 22px}
+.authbrand{font-weight:800;font-size:22px;letter-spacing:-.03em;color:var(--ink)}
+.authbrand span{color:var(--accent)}
+.authsub{margin:4px 0 18px;color:var(--muted);font-size:12.5px}
+.authtabs{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--line);padding:4px;border-radius:10px;margin-bottom:16px}
+.authtab{flex:1;background:transparent;color:var(--ink-3);font-size:13px;padding:8px 10px;border-radius:7px;font-weight:650}
+.authtab.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+.authform{display:flex;flex-direction:column;gap:12px}
+.authform .group label{font-size:11px}
+.authform input[type=email],.authform input[type=password],.authform input[type=text]{width:100%;border:1px solid var(--line-2);border-radius:9px;padding:11px 12px;font-size:14px;background:var(--surface);color:var(--ink)}
+.authform input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pw{position:relative;display:flex}
+.pw input{padding-right:64px!important}
+.pwtoggle{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:transparent;color:var(--accent);font-size:12px;padding:8px 10px;font-weight:700}
+.authsubmit{width:100%;min-height:46px;font-size:14.5px;margin-top:4px}
+.authlinks{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:2px}
+.linkbtn{background:transparent;color:var(--accent);font-size:12.5px;padding:6px 2px;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.linkbtn:hover{color:var(--accent-hover)}
+.autherr{background:var(--danger-soft);border:1px solid var(--danger-line);color:var(--danger);border-radius:9px;padding:9px 11px;font-size:12.5px;margin-bottom:12px;line-height:1.45}
+.authok{background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-ink);border-radius:9px;padding:9px 11px;font-size:12.5px;margin-bottom:12px;line-height:1.45}
+.authfoot{color:var(--muted);font-size:11.5px;margin:14px 4px 0;text-align:center;max-width:430px}
+.checkline{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);font-weight:500}
+.checkline input{width:17px;height:17px;accent-color:var(--accent)}
+
+.recoverycode{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:22px;font-weight:700;letter-spacing:.12em;text-align:center;background:var(--surface-2);border:1px dashed var(--line-2);border-radius:10px;padding:16px 10px;margin:12px 0;color:var(--ink);user-select:all}
+
+/* ---------- Settings ---------- */
+.sechead{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin:22px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+.sechead:first-child{margin-top:0;border-top:0;padding-top:0}
+.acctsum{display:flex;align-items:center;gap:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:4px}
+.acctsum .avatar{width:38px;height:38px;font-size:15px;background:var(--accent-soft);color:var(--accent-ink)}
+.acctsum b{display:block;font-size:14px;color:var(--ink);font-weight:700}
+.acctsum span{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.settingsactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fbdetails summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--ink-2);padding:8px 0}
+.fbdetails textarea{width:100%;min-height:110px;border:1px solid var(--line-2);border-radius:8px;padding:10px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-top:8px;resize:vertical}
+.rules{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;color:var(--ink-2)}
 
 /* ============================================================
    RESPONSIVE
@@ -211,25 +243,25 @@ tbody tr.overdue td.cell-due{color:var(--danger);font-weight:650}
 }
 
 @media(max-width:720px){
-  .top{padding:13px 16px}
+  .top{padding:11px 14px}
   .top small{display:none}
   .brand{font-size:17px}
+  .accountchip{max-width:150px}
   .wrap{margin:16px auto;padding:0 12px}
 
   .toolbar{flex-direction:column;align-items:stretch;gap:14px}
   .toolbar h1{font-size:20px}
   .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .actions button{width:100%;min-height:42px}
-  .actions .primary{grid-column:1/-1;order:-1}
-  .actions .primary{min-height:46px;font-size:14px}
+  .actions .primary{grid-column:1/-1;order:-1;min-height:46px;font-size:14px}
 
-  .stats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .stat{padding:13px 14px;border-radius:12px}
   .stat label{font-size:10px}
   .stat strong{font-size:19px}
   .stat small{font-size:10.5px}
 
-  .aging{grid-template-columns:repeat(2,1fr);gap:8px}
+  .aging{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .age{padding:10px 12px;border-radius:10px}
   .age b{font-size:13px}
 
@@ -248,30 +280,34 @@ tbody tr.overdue td.cell-due{color:var(--danger);font-weight:650}
   thead{display:none}
   tbody{display:block}
   tbody tr{
-    display:flex;flex-wrap:wrap;gap:10px 12px;
-    padding:14px;
+    display:grid;
+    grid-template-columns:32px minmax(0,1fr) auto;
+    gap:9px 10px;
+    padding:14px 12px;
     border:1px solid var(--line);
     border-radius:12px;
     margin-bottom:10px;
     background:var(--surface);
     box-shadow:var(--shadow-sm);
-    align-items:flex-start;
+    align-items:start;
   }
   tbody tr:hover{background:var(--surface)}
   tbody tr.selected{background:var(--accent-soft);border-color:var(--accent-line)}
   tbody tr:last-child{margin-bottom:0}
   td{display:block;border:none;padding:0;font-size:13px}
 
-  td.cbx{order:1;flex:0 0 22px;align-self:start;padding-top:3px}
-  td.cbx input{width:18px;height:18px;cursor:pointer}
-  td.cell-main{order:2;flex:1 1 0;min-width:0}
-  td.cell-main .client{overflow-wrap:anywhere}
-  td.cell-main .sub{overflow-wrap:anywhere}
-  td.amount{order:3;flex:0 0 auto;text-align:right;font-size:14px}
-  td.cell-due{order:4;flex:0 1 auto;color:var(--muted);font-size:12.5px}
-  td.cell-blocker{order:5;flex:0 0 auto;margin-left:auto;text-align:right}
-  td.cell-next{order:6;flex:1 1 100%}
-  td.cell-actions{order:7;flex:1 1 100%;display:flex;gap:8px;margin-top:4px}
+  /* FIX: reset desktop checkbox cell width/padding so it never overlaps the client name */
+  td.cbx{grid-column:1;grid-row:1;width:auto;min-width:0;padding:2px 0 0 2px;align-self:start;flex:none}
+  td.cbx input{width:22px;height:22px;margin:0;cursor:pointer;accent-color:var(--accent)}
+
+  td.cell-main{grid-column:2;grid-row:1;min-width:0;width:auto;flex:none}
+  td.cell-main .client{overflow-wrap:break-word;word-break:normal;line-height:1.35}
+  td.cell-main .sub{overflow-wrap:break-word;word-break:normal}
+  td.amount{grid-column:3;grid-row:1;text-align:right;white-space:nowrap;flex:none}
+  td.cell-due{grid-column:2;grid-row:2;flex:none;color:var(--muted);font-size:12.5px}
+  td.cell-blocker{grid-column:3;grid-row:2;margin-left:0;text-align:right;flex:none}
+  td.cell-next{grid-column:1 / -1;grid-row:3;min-width:0;flex:none}
+  td.cell-actions{grid-column:1 / -1;grid-row:4;display:flex;gap:8px;margin-top:4px;flex:none}
   td.cell-actions .rowbtn{flex:1;min-height:44px;padding:10px;font-size:13px}
 
   td.cell-due::before{
@@ -301,15 +337,19 @@ tbody tr.overdue td.cell-due{color:var(--danger);font-weight:650}
   .side h2{font-size:17px}
   .detail-facts > div{grid-template-columns:100px 1fr;gap:8px;font-size:12.5px}
   .modal{border-radius:14px}
-  .modalhead{padding:15px 16px}
+  .modalhead{padding:15px 16px;border-radius:14px 14px 0 0}
   .modalhead h2{font-size:16px}
   .modalbody{padding:16px}
-  .modalfoot{padding:12px 16px;flex-wrap:wrap}
+  .modalfoot{padding:12px 16px;flex-wrap:wrap;border-radius:0 0 14px 14px}
   .modalfoot .primary,.modalfoot .secondary{flex:1 1 auto;min-height:44px}
   .grid{grid-template-columns:1fr;gap:12px}
-  .group input,.group select,.group textarea{min-height:44px;font-size:16px} /* prevent iOS zoom */
+  .group input,.group select,.group textarea{min-height:44px;font-size:16px}
+  .fbdetails textarea{font-size:16px}
+  .authform input{font-size:16px}
 
   .toast{left:12px;right:12px;bottom:12px;transform:none;max-width:none}
+  .authcard{padding:22px 18px 18px}
+  .authbrand{font-size:20px}
 
   .banner{padding:12px}
   .banner .acts{width:100%}
@@ -317,17 +357,22 @@ tbody tr.overdue td.cell-due{color:var(--danger);font-weight:650}
 }
 
 @media(max-width:420px){
-  .stats{grid-template-columns:1fr}
-  .aging{grid-template-columns:1fr}
-  .actions{grid-template-columns:1fr}
-  .actions .primary{order:-1}
-  .stat strong{font-size:20px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aging{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .actions{grid-template-columns:1fr 1fr}
+  .actions .primary{grid-column:1/-1}
+  .stat{min-width:0}
+  .stat strong{font-size:clamp(16px,5vw,20px)}
+  .age{min-width:0}
+  tbody tr{grid-template-columns:28px minmax(0,1fr) auto;padding:12px 10px;gap:8px}
+  td.cbx input{width:20px;height:20px}
+  .accountchip{max-width:120px}
 }
 
 /* ---------- Print ---------- */
 @media print{
   body{background:#fff}
-  .top,.toolbar,.filters,.bulkbar,.note,.banner,.actions,.rowbtn,th.cbx,td.cbx,.sortbtn,.cell-actions,.detail-facts .dl{display:none!important}
+  .top,.toolbar,.filters,.bulkbar,.note,.banner,.actions,.rowbtn,th.cbx,td.cbx,.sortbtn,.cell-actions,.detail-facts .dl,.authscreen,.drawer,.modalback,.toast{display:none!important}
   .printonly{display:block;margin-bottom:14px}
   .printonly h1{font-size:18px;margin:0 0 4px;font-weight:700}
   .panel{box-shadow:none;border:1px solid #ccc;border-radius:0}
@@ -335,42 +380,123 @@ tbody tr.overdue td.cell-due{color:var(--danger);font-weight:650}
   table{min-width:0;font-size:11px}
   th,td{padding:6px 8px}
   th{background:#f4f1ea;color:#1c1a17}
-  #drawer,#modal,#toast{display:none!important}
+  #appShell{display:block!important}
   .stats,.aging{break-inside:avoid}
   .stats{grid-template-columns:repeat(6,1fr)}
   .aging{grid-template-columns:repeat(5,1fr)}
 }
-
-/* Mobile usability patch — keep names readable and shorten the dashboard. */
-@media(max-width:720px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .aging{grid-template-columns:repeat(2,minmax(0,1fr));}
-  tbody tr{display:grid;grid-template-columns:22px minmax(120px,1fr) auto;gap:9px 10px;align-items:start;}
-  td.cbx{grid-column:1;grid-row:1 / span 2;flex:none;}
-  td.cell-main{grid-column:2;grid-row:1;min-width:0;width:auto;flex:none;}
-  td.cell-main .client{overflow-wrap:break-word;word-break:normal;hyphens:auto;line-height:1.35;}
-  td.cell-main .sub{overflow-wrap:normal;word-break:normal;}
-  td.amount{grid-column:3;grid-row:1;text-align:right;white-space:nowrap;flex:none;}
-  td.cell-due{grid-column:2;grid-row:2;flex:none;}
-  td.cell-blocker{grid-column:3;grid-row:2;margin-left:0;text-align:right;flex:none;}
-  td.cell-next{grid-column:1 / -1;grid-row:3;min-width:0;flex:none;}
-  td.cell-actions{grid-column:1 / -1;grid-row:4;display:flex;flex:none;}
-}
-@media(max-width:420px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .aging{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .actions{grid-template-columns:1fr 1fr;}
-  .actions .primary{grid-column:1/-1;}
-  .stat{min-width:0;}
-  .stat strong{font-size:clamp(16px,5vw,20px);}
-  .age{min-width:0;}
-  tbody tr{grid-template-columns:20px minmax(105px,1fr) auto;padding:12px;gap:8px;}
-}
-
 </style>
 </head>
 <body>
-<header class="top"><div class="brand">Collect<span>Flow</span></div><small>Receivables action desk · Works offline in your browser</small></header>
+
+<!-- ================= AUTH SCREEN ================= -->
+<div class="authscreen show" id="authScreen">
+  <div class="authcard">
+    <div class="authbrand">Collect<span>Flow</span></div>
+    <p class="authsub">Receivables action desk · works offline in your browser</p>
+
+    <div class="authtabs" role="tablist" aria-label="Account access">
+      <button type="button" class="authtab active" data-authtab="signin">Sign in</button>
+      <button type="button" class="authtab" data-authtab="signup">Create account</button>
+    </div>
+
+    <div id="authNotice" class="autherr" hidden></div>
+
+    <!-- Sign in -->
+    <form id="signinForm" class="authform" novalidate>
+      <div class="group">
+        <label for="siEmail">Email</label>
+        <input id="siEmail" type="email" autocomplete="username" placeholder="you@business.com" required>
+      </div>
+      <div class="group">
+        <label for="siPass">Password</label>
+        <div class="pw">
+          <input id="siPass" type="password" autocomplete="current-password" required>
+          <button type="button" class="pwtoggle" data-toggle="siPass">Show</button>
+        </div>
+      </div>
+      <label class="checkline"><input type="checkbox" id="siRemember" checked> Keep me signed in on this device</label>
+      <button class="primary authsubmit" type="submit">Sign in</button>
+      <div class="authlinks">
+        <button type="button" class="linkbtn" id="forgotLink">Forgot password?</button>
+        <button type="button" class="linkbtn" id="guestLink">Continue without an account</button>
+      </div>
+    </form>
+
+    <!-- Create account -->
+    <form id="signupForm" class="authform" hidden novalidate>
+      <div class="group">
+        <label for="suName">Your name (optional)</label>
+        <input id="suName" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Amina Rahman">
+      </div>
+      <div class="group">
+        <label for="suEmail">Email</label>
+        <input id="suEmail" type="email" autocomplete="email" placeholder="you@business.com" required>
+      </div>
+      <div class="group">
+        <label for="suPass">Password</label>
+        <div class="pw">
+          <input id="suPass" type="password" autocomplete="new-password" minlength="8" required>
+          <button type="button" class="pwtoggle" data-toggle="suPass">Show</button>
+        </div>
+        <div class="hint" style="margin-top:0">At least 8 characters.</div>
+      </div>
+      <div class="group">
+        <label for="suPass2">Confirm password</label>
+        <input id="suPass2" type="password" autocomplete="new-password" required>
+      </div>
+      <button class="primary authsubmit" type="submit">Create account</button>
+      <div class="authlinks">
+        <button type="button" class="linkbtn" data-authtab="signin">Already have an account? Sign in</button>
+      </div>
+      <div class="hint">Local accounts are stored only in this browser. You'll get a recovery code after signup.</div>
+    </form>
+
+    <!-- Reset password -->
+    <form id="resetForm" class="authform" hidden novalidate>
+      <div class="group">
+        <label for="rsEmail">Account email</label>
+        <input id="rsEmail" type="email" autocomplete="username" placeholder="you@business.com" required>
+      </div>
+      <div id="rsLocalFields">
+        <div class="group">
+          <label for="rsCode">Recovery code</label>
+          <input id="rsCode" type="text" autocomplete="off" placeholder="XXXX-XXXX">
+        </div>
+        <div class="group">
+          <label for="rsPass">New password</label>
+          <input id="rsPass" type="password" autocomplete="new-password" minlength="8">
+        </div>
+        <div class="group">
+          <label for="rsPass2">Confirm new password</label>
+          <input id="rsPass2" type="password" autocomplete="new-password">
+        </div>
+      </div>
+      <p class="hint" id="rsFirebaseHint" hidden>We'll email you a secure password reset link. Check your inbox and spam folder.</p>
+      <button class="primary authsubmit" type="submit" id="rsSubmit">Reset password</button>
+      <div class="authlinks">
+        <button type="button" class="linkbtn" data-authtab="signin">Back to sign in</button>
+        <button type="button" class="linkbtn" id="rsLost">I lost my recovery code</button>
+      </div>
+      <div class="hint" id="rsLostHint" hidden>Local accounts cannot be recovered without the code. You can delete the local account and its data on this device and start fresh.</div>
+      <button type="button" class="danger" id="rsDelete" hidden>Delete local account &amp; data</button>
+    </form>
+  </div>
+  <p class="authfoot">Private by design: invoices and local accounts stay in this browser. Cloud sync is optional and only enabled if you connect Firebase.</p>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="appShell" hidden>
+<header class="top">
+  <div class="brand">Collect<span>Flow</span></div>
+  <div class="topright">
+    <small id="topMode">Local · offline</small>
+    <button class="accountchip" id="accountBtn" type="button" aria-label="Account and settings">
+      <span class="avatar" id="accountAvatar">G</span>
+      <span class="acctname" id="accountName">Guest</span>
+    </button>
+  </div>
+</header>
 
 <main class="wrap">
   <div class="printonly"><h1>Collection queue</h1><div id="printMeta" class="sub"></div></div>
@@ -455,11 +581,12 @@ tbody tr.overdue td.cell-due{color:var(--danger);font-weight:650}
     <div class="empty" id="empty"><strong>No invoices yet</strong>Add an invoice or load the clearly-labelled demo data to explore the workflow.</div>
   </section>
 
-  <p class="note">Privacy by design: every record stays in this browser's local storage on this device. Nothing is uploaded, no emails are sent, and no bank or accounting system is connected. Clearing browser data removes your records — export a CSV backup regularly. CollectFlow supports your collection workflow; it is not your accounting system of record.</p>
+  <p class="note">Privacy by design: every record stays in this browser's local storage on this device. Nothing is uploaded unless you explicitly connect Firebase and use cloud backup; no emails are sent and no bank or accounting system is connected. Clearing browser data removes your records — export a CSV backup regularly. CollectFlow supports your collection workflow; it is not your accounting system of record.</p>
 </main>
 
+<!-- Add / edit invoice modal -->
 <div class="modalback" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal" id="modalPanel">
+  <div class="modal" id="modalPanel" tabindex="-1">
     <div class="modalhead"><h2 id="modalTitle">Add invoice</h2><button class="secondary" id="closeModal" type="button" aria-label="Close dialog">✕</button></div>
     <form id="invoiceForm">
       <div class="modalbody"><div class="grid">
@@ -484,6 +611,7 @@ tbody tr.overdue td.cell-due{color:var(--danger);font-weight:650}
   </div>
 </div>
 
+<!-- Detail drawer -->
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="detailClient">
   <aside class="side" id="drawerPanel" tabindex="-1">
     <div class="sidehead">
@@ -514,13 +642,98 @@ tbody tr.overdue td.cell-due{color:var(--danger);font-weight:650}
   </aside>
 </div>
 
+<!-- Account settings modal -->
+<div class="modalback" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal" id="settingsPanel" tabindex="-1">
+    <div class="modalhead"><h2 id="settingsTitle">Account &amp; settings</h2><button class="secondary" id="closeSettings" type="button" aria-label="Close settings">✕</button></div>
+    <div class="modalbody">
+      <div class="acctsum" id="acctSummary"></div>
+
+      <h3 class="sechead">Profile</h3>
+      <div class="group"><label for="setName">Display name</label><input id="setName" maxlength="60" autocomplete="name"></div>
+      <div class="settingsactions"><button class="secondary" id="saveName" type="button">Save name</button></div>
+
+      <h3 class="sechead">Change password</h3>
+      <div class="grid">
+        <div class="group"><label for="curPass">Current password</label><input id="curPass" type="password" autocomplete="current-password"></div>
+        <div class="group"><label for="newPass">New password</label><input id="newPass" type="password" autocomplete="new-password" minlength="8"></div>
+      </div>
+      <div class="group" style="margin-top:12px"><label for="newPass2">Confirm new password</label><input id="newPass2" type="password" autocomplete="new-password"></div>
+      <div class="settingsactions"><button class="secondary" id="changePass" type="button">Change password</button></div>
+
+      <div id="recoverySection">
+        <h3 class="sechead">Recovery code</h3>
+        <p class="hint" style="margin-top:0">If you forget your local password, the recovery code is the only way back in. Generate a new one here — your current password is required.</p>
+        <div class="group"><label for="regenPass">Current password</label><input id="regenPass" type="password" autocomplete="current-password"></div>
+        <div class="settingsactions"><button class="secondary" id="regenRecovery" type="button">Generate new recovery code</button></div>
+      </div>
+
+      <h3 class="sechead">Cloud backup</h3>
+      <div id="cloudSection"></div>
+
+      <h3 class="sechead">Firebase connection</h3>
+      <details class="fbdetails" id="fbDetails">
+        <summary>Connect a Firebase project (optional)</summary>
+        <div class="hint" id="fbStatus" style="margin-top:4px"></div>
+        <p class="hint">Paste your Firebase web app config JSON. In Firebase Console enable <b>Authentication → Email/Password</b> and create a <b>Firestore</b> database. Then publish these rules:</p>
+        <pre class="rules">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+    }
+  }
+}</pre>
+        <textarea id="fbConfigInput" spellcheck="false" placeholder='{"apiKey":"...","authDomain":"your-app.firebaseapp.com","projectId":"your-project-id","appId":"..."}'></textarea>
+        <div class="settingsactions">
+          <button class="secondary" id="saveFb" type="button">Save &amp; connect</button>
+          <button class="danger" id="clearFb" type="button">Disconnect</button>
+        </div>
+        <p class="hint">Saving reloads the app. With Firebase connected, signup/login/reset use Firebase Authentication and cloud backup stores your invoices under <code>users/{uid}</code>.</p>
+      </details>
+
+      <h3 class="sechead">Danger zone</h3>
+      <button class="danger" id="deleteAccountBtn" type="button">Delete account</button>
+    </div>
+    <div class="modalfoot">
+      <button class="secondary" id="signOutBtn" type="button">Sign out</button>
+      <button class="primary" id="closeSettings2" type="button">Done</button>
+    </div>
+  </div>
+</div>
+</div><!-- /appShell -->
+
+<!-- Recovery code modal -->
+<div class="modalback" id="recoveryModal" role="dialog" aria-modal="true" aria-labelledby="recoveryTitle">
+  <div class="modal" id="recoveryPanel" style="max-width:460px" tabindex="-1">
+    <div class="modalhead"><h2 id="recoveryTitle">Save your recovery code</h2></div>
+    <div class="modalbody">
+      <p class="hint" style="margin-top:0">This code is the only way to reset your password on this device if you forget it. It will not be shown again.</p>
+      <div class="recoverycode" id="recoveryCodeText">----</div>
+      <button class="secondary" id="copyRecovery" type="button">Copy code</button>
+    </div>
+    <div class="modalfoot" style="justify-content:flex-end">
+      <button class="primary" id="recoveryDone" type="button">I've saved it</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 'use strict';
-const KEY='collectflow.v1';
+
+/* ================= Constants ================= */
+const LEGACY_KEY='collectflow.v1';
+const ACCOUNTS_KEY='collectflow.accounts';
+const SESSION_KEY='collectflow.session';
+const GUEST_KEY='collectflow.guest';
+const FIREBASE_KEY='collectflow.firebase';
 const EXPORT_KEY='collectflow.lastExport';
 const SNOOZE_KEY='collectflow.backupSnooze';
+const FB_VERSION='10.12.5';
+const FB_BASE='https://www.gstatic.com/firebasejs/'+FB_VERSION+'/';
+
 const BLOCKERS=['No response','Promised date','Approval pending','Missing document','Disputed','Partial payment','Other'];
 const CURRENCIES=['USD','EUR','GBP','BDT','INR','CAD','AUD'];
 const AGE_BUCKETS=[['current','Not yet due'],['1','1–30 days overdue'],['2','31–60 days overdue'],['3','61–90 days overdue'],['4','90+ days overdue']];
@@ -538,9 +751,17 @@ const SORTERS={
   next:(a,b)=>String(a.next).localeCompare(String(b.next))
 };
 
-let invoices=load();
+/* ================= State ================= */
+let invoices=[];
+let currentUser=null;   // {id,name,email,mode:'local'|'firebase',createdAt}
+let authMode='local';   // 'local' | 'firebase'
+let fb=null;            // firebase api bundle
+let fbInitError='';
+let bootDone=false;
+let authTab='signin';
+
 let activeId=null, editId=null, draftMessage='';
-let lastFocusModal=null, lastFocusDrawer=null;
+let lastFocusModal=null, lastFocusDrawer=null, lastFocusSettings=null;
 let selected=new Set();
 let sort={key:'next',dir:1};
 let list=[];
@@ -548,7 +769,7 @@ let toastTimer=null;
 
 const $=id=>document.getElementById(id);
 
-/* ---------- utilities ---------- */
+/* ================= Utilities ================= */
 function localDate(d=new Date()){
   const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);
   return x.toISOString().slice(0,10);
@@ -561,7 +782,7 @@ function validDate(s){
 }
 function daysBetween(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000)}
 function daysPastDue(i){return daysBetween(i.due,today())}
-function uid(){return (crypto&&crypto.randomUUID)?crypto.randomUUID():'cf-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}
+function uid(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():'cf-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function money(n,c){
   const amount=Number(n)||0;
@@ -591,14 +812,115 @@ function normCurrency(v){
   const f=CURRENCIES.find(c=>c.toLowerCase()===String(v??'').trim().toLowerCase());
   return f||'USD';
 }
+function initials(s){
+  const parts=String(s||'').trim().split(/[\s@._-]+/).filter(Boolean);
+  if(!parts.length)return '?';
+  if(parts.length===1)return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0]+parts[parts.length-1][0]).toUpperCase();
+}
+function randomHex(bytes){
+  const u=new Uint8Array(bytes);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(u);
+  else for(let i=0;i<bytes;i++)u[i]=Math.floor(Math.random()*256);
+  return [...u].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function hexToBytes(hex){
+  const out=new Uint8Array(hex.length/2);
+  for(let i=0;i<out.length;i++)out[i]=parseInt(hex.substr(i*2,2),16);
+  return out;
+}
 
-/* ---------- persistence ---------- */
+/* ================= Local account storage ================= */
+function getAccounts(){
+  try{
+    const a=JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||'[]');
+    return Array.isArray(a)?a.filter(x=>x&&x.id&&x.email):[];
+  }catch{return[]}
+}
+function setAccounts(a){try{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(a))}catch{}}
+
+function getSession(){
+  try{
+    const raw=sessionStorage.getItem(SESSION_KEY)||localStorage.getItem(SESSION_KEY);
+    if(!raw)return null;
+    const s=JSON.parse(raw);
+    if(!s||typeof s!=='object')return null;
+    if(s.exp&&Date.now()>s.exp){clearSession();return null}
+    return s;
+  }catch{return null}
+}
+function setSession(s,remember){
+  clearSession();
+  s.exp=Date.now()+(remember?30*86400000:12*3600000);
+  const str=JSON.stringify(s);
+  try{
+    if(remember)localStorage.setItem(SESSION_KEY,str);
+    else sessionStorage.setItem(SESSION_KEY,str);
+  }catch{}
+}
+function clearSession(){
+  try{localStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(SESSION_KEY)}catch{}
+}
+
+/* ================= Password hashing ================= */
+async function computeHash(password,saltHex,useSubtle){
+  if(useSubtle){
+    if(!(window.crypto&&crypto.subtle&&window.isSecureContext!==false))return null;
+    try{
+      const enc=new TextEncoder();
+      const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
+      const bits=await crypto.subtle.deriveBits(
+        {name:'PBKDF2',salt:hexToBytes(saltHex),iterations:120000,hash:'SHA-256'},key,256);
+      return 'p:'+[...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    }catch{return null}
+  }
+  // Honest fallback when Web Crypto is unavailable (e.g. insecure context)
+  let h1=0x811c9dc5>>>0,h2=0x9e3779b9>>>0,h3=0x85ebca6b>>>0;
+  const s=saltHex+'|'+password;
+  for(let r=0;r<6000;r++){
+    for(let i=0;i<s.length;i++){
+      const c=(s.charCodeAt(i)+r*31)>>>0;
+      h1=Math.imul(h1^c,16777619)>>>0;
+      h2=Math.imul(h2+c,0x85ebca6b)>>>0;
+      h3=Math.imul(h3^c,0xc2b2ae35)>>>0;
+    }
+  }
+  return 'w:'+[h1,h2,h3].map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+async function hashPassword(password,saltHex){
+  const strong=await computeHash(password,saltHex,true);
+  return strong||computeHash(password,saltHex,false);
+}
+async function verifyPassword(password,account){
+  if(!account||!account.salt||!account.hash)return false;
+  const strong=await computeHash(password,account.salt,true);
+  if(strong&&strong===account.hash)return true;
+  const weak=await computeHash(password,account.salt,false);
+  return weak===account.hash;
+}
+
+/* ================= Recovery code ================= */
+const RC_ALPHABET='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function generateRecoveryCode(){
+  const u=new Uint8Array(8);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(u);
+  else for(let i=0;i<8;i++)u[i]=Math.floor(Math.random()*256);
+  let s='';
+  for(let i=0;i<8;i++)s+=RC_ALPHABET[u[i]%RC_ALPHABET.length];
+  return s.slice(0,4)+'-'+s.slice(4);
+}
+function normalizeRecovery(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+
+/* ================= Data ================= */
+function dataKey(){
+  return currentUser?'collectflow.data.'+currentUser.id:LEGACY_KEY;
+}
 function load(){
   try{
-    const raw=JSON.parse(localStorage.getItem(KEY)||'[]');
+    const raw=JSON.parse(localStorage.getItem(dataKey())||'[]');
     if(!Array.isArray(raw))return [];
     return raw.filter(x=>x&&typeof x==='object').map(normalizeRecord).filter(Boolean);
-  }catch{return []}
+  }catch{return[]}
 }
 function normalizeRecord(x){
   const amount=Number(x.amount);
@@ -622,8 +944,11 @@ function normalizeRecord(x){
   };
 }
 function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(invoices));render();return true}
-  catch(err){
+  try{
+    localStorage.setItem(dataKey(),JSON.stringify(invoices));
+    render();
+    return true;
+  }catch{
     alert('Could not save. Browser storage may be full or disabled. Export a backup, then remove old records and try again.');
     return false;
   }
@@ -632,8 +957,223 @@ function addHistory(i,note){
   i.history=i.history||[];
   i.history.push({date:today(),note:String(note),at:new Date().toISOString()});
 }
+function adoptLegacyIfNeeded(){
+  try{
+    const key=dataKey();
+    if(key===LEGACY_KEY)return;
+    if(localStorage.getItem(key))return;
+    const legacy=localStorage.getItem(LEGACY_KEY);
+    if(!legacy)return;
+    const arr=JSON.parse(legacy);
+    if(Array.isArray(arr)&&arr.length){
+      localStorage.setItem(key,legacy);
+      localStorage.removeItem(LEGACY_KEY);
+    }
+  }catch{}
+}
 
-/* ---------- derived state ---------- */
+/* ================= Auth UI helpers ================= */
+function authNotice(msg,kind){
+  const el=$('authNotice');
+  if(!msg){el.hidden=true;el.textContent='';el.className='autherr';return}
+  el.hidden=false;
+  el.textContent=msg;
+  el.className=kind==='ok'?'authok':'autherr';
+}
+function setAuthTab(tab){
+  authTab=tab;
+  authNotice('');
+  $('signinForm').hidden=tab!=='signin';
+  $('signupForm').hidden=tab!=='signup';
+  $('resetForm').hidden=tab!=='reset';
+  document.querySelectorAll('.authtab').forEach(b=>b.classList.toggle('active',b.dataset.authtab===tab));
+  if(tab==='reset'){
+    const local=authMode!=='firebase';
+    $('rsLocalFields').hidden=!local;
+    $('rsFirebaseHint').hidden=local;
+    $('rsLost').hidden=!local;
+    $('rsLostHint').hidden=true;
+    $('rsDelete').hidden=true;
+    $('rsCode').required=local;
+    $('rsPass').required=local;
+    $('rsPass2').required=local;
+  }
+  const first=tab==='signin'?$('siEmail'):tab==='signup'?$('suName'):$('rsEmail');
+  setTimeout(()=>{try{first&&first.focus()}catch{}},0);
+}
+function showAuth(tab){
+  try{
+    ['drawer','modal','settingsModal'].forEach(id=>{const el=$(id);if(el)el.classList.remove('show')});
+  }catch{}
+  activeId=null;
+  $('authScreen').classList.add('show');
+  $('appShell').hidden=true;
+  setAuthTab(tab||'signin');
+  document.body.style.overflow='';
+}
+function hideAuth(){
+  $('authScreen').classList.remove('show');
+  $('appShell').hidden=false;
+  authNotice('');
+}
+function setBusy(btn,busy){
+  if(!btn)return;
+  if(busy){
+    if(btn.disabled)return;
+    btn.dataset.label=btn.textContent;
+    btn.textContent='Please wait…';
+    btn.disabled=true;
+  }else{
+    btn.textContent=btn.dataset.label||btn.textContent;
+    btn.disabled=false;
+  }
+}
+function fbMessage(err){
+  const code=String(err&&err.code||'');
+  const map={
+    'auth/invalid-credential':'Incorrect email or password.',
+    'auth/invalid-login-credentials':'Incorrect email or password.',
+    'auth/invalid-email':'Enter a valid email address.',
+    'auth/user-not-found':'No account found with that email.',
+    'auth/wrong-password':'Incorrect password.',
+    'auth/missing-password':'Enter your password.',
+    'auth/email-already-in-use':'An account with that email already exists. Try signing in.',
+    'auth/weak-password':'Use a password of at least 8 characters.',
+    'auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.',
+    'auth/network-request-failed':'Network error. Check your connection and try again.',
+    'auth/requires-recent-login':'Please sign out and sign in again, then retry.',
+    'auth/missing-email':'Enter your email address.',
+    'auth/user-disabled':'This account has been disabled.'
+  };
+  return map[code]||(err&&err.message)||'Something went wrong. Try again.';
+}
+
+function updateAccountChip(){
+  const name=currentUser?(currentUser.name||currentUser.email):'Guest';
+  $('accountName').textContent=currentUser?String(name).split(' ')[0]:'Guest';
+  $('accountAvatar').textContent=currentUser?initials(name):'G';
+  $('topMode').textContent=currentUser
+    ?(currentUser.mode==='firebase'?'Cloud account':'Local account')
+    :'Local · no account';
+  $('accountBtn').setAttribute('aria-label',currentUser?('Account settings for '+name):'Sign in or create an account');
+}
+function afterAuth(){
+  adoptLegacyIfNeeded();
+  invoices=load();
+  selected.clear();activeId=null;draftMessage='';
+  $('drawer').classList.remove('show');
+  $('modal').classList.remove('show');
+  $('settingsModal').classList.remove('show');
+  hideAuth();
+  syncScrollLock();
+  render();
+  updateAccountChip();
+}
+
+/* ================= Recovery modal ================= */
+function showRecovery(code){
+  $('recoveryCodeText').textContent=code;
+  $('recoveryModal').classList.add('show');
+  syncScrollLock();
+  setTimeout(()=>{try{$('recoveryPanel').focus()}catch{}},0);
+}
+
+/* ================= Firebase ================= */
+async function initFirebase(cfg){
+  const [appMod,authMod,fsMod]=await Promise.all([
+    import(FB_BASE+'firebase-app.js'),
+    import(FB_BASE+'firebase-auth.js'),
+    import(FB_BASE+'firebase-firestore.js')
+  ]);
+  const app=appMod.initializeApp(cfg);
+  const auth=authMod.getAuth(app);
+  const db=fsMod.getFirestore(app);
+  fb={appMod,authMod,fsMod,app,auth,db,cfg};
+  return fb;
+}
+async function cloudBackup(){
+  if(!fb||!currentUser||currentUser.mode!=='firebase')throw Error('Connect Firebase and sign in with a cloud account first.');
+  const {doc,setDoc}=fb.fsMod;
+  await setDoc(doc(fb.db,'users',currentUser.id),{
+    email:currentUser.email,
+    invoices,
+    updatedAt:new Date().toISOString()
+  },{merge:true});
+}
+async function cloudRestore(){
+  if(!fb||!currentUser||currentUser.mode!=='firebase')throw Error('Connect Firebase and sign in with a cloud account first.');
+  const {doc,getDoc}=fb.fsMod;
+  const snap=await getDoc(doc(fb.db,'users',currentUser.id));
+  if(!snap.exists())throw Error('No cloud backup found for this account.');
+  const data=snap.data()||{};
+  if(!Array.isArray(data.invoices))throw Error('Cloud backup is empty or invalid.');
+  invoices=data.invoices.map(normalizeRecord).filter(Boolean);
+  save();
+}
+
+/* ================= Settings modal ================= */
+function openSettings(){
+  if(!currentUser){showAuth('signin');return}
+  lastFocusSettings=document.activeElement;
+  renderSettings();
+  $('settingsModal').classList.add('show');
+  syncScrollLock();
+  setTimeout(()=>{try{$('settingsPanel').focus()}catch{}},0);
+}
+function closeSettings(){
+  $('settingsModal').classList.remove('show');
+  syncScrollLock();
+  if(lastFocusSettings&&document.contains(lastFocusSettings)&&lastFocusSettings.offsetParent!==null)lastFocusSettings.focus();
+  lastFocusSettings=null;
+}
+function renderSettings(){
+  if(!currentUser)return;
+  const u=currentUser;
+  $('acctSummary').innerHTML='<span class="avatar">'+esc(initials(u.name||u.email))+'</span>'
+    +'<div><b>'+esc(u.name||'Account')+'</b><span>'+esc(u.email)+' · '+(u.mode==='firebase'?'Cloud account (Firebase)':'Local account · this device')+'</span></div>';
+  $('setName').value=u.name||'';
+  $('curPass').value='';$('newPass').value='';$('newPass2').value='';
+  const local=u.mode!=='firebase';
+  $('recoverySection').hidden=!local;
+  $('regenPass').value='';
+
+  const cs=$('cloudSection');
+  if(u.mode==='firebase'){
+    const last=localStorage.getItem('collectflow.cloudBackup.'+u.id);
+    cs.innerHTML='<p class="hint" style="margin-top:0">Back up your invoice list to Firestore under your account. Last backup: '
+      +(last?esc(new Date(last).toLocaleString()):'never')+'.</p>'
+      +'<div class="settingsactions"><button class="secondary" id="cloudBackupBtn" type="button">Back up now</button><button class="secondary" id="cloudRestoreBtn" type="button">Restore latest</button></div>'
+      +'<p class="hint"><b>Plan status:</b> billing verification is not connected in this static build. Wire Whop subscription checks on a server before charging for cloud backup.</p>';
+    $('cloudBackupBtn').onclick=async()=>{
+      const btn=$('cloudBackupBtn');setBusy(btn,true);
+      try{
+        await cloudBackup();
+        localStorage.setItem('collectflow.cloudBackup.'+currentUser.id,new Date().toISOString());
+        renderSettings();toast('Backed up to cloud');
+      }catch(err){alert(fbMessage(err))}
+      finally{setBusy(btn,false)}
+    };
+    $('cloudRestoreBtn').onclick=async()=>{
+      if(!confirm('Replace the invoices on this device with the latest cloud backup?'))return;
+      const btn=$('cloudRestoreBtn');setBusy(btn,true);
+      try{await cloudRestore();renderSettings();toast('Restored from cloud backup')}
+      catch(err){alert(fbMessage(err))}
+      finally{setBusy(btn,false)}
+    };
+  }else{
+    cs.innerHTML='<p class="hint" style="margin-top:0">Cloud backup works with a Firebase account. Connect a Firebase project below, create or sign in with an account, then back up from here. Local accounts stay offline only.</p>';
+  }
+
+  const cfgRaw=localStorage.getItem(FIREBASE_KEY);
+  $('fbConfigInput').value=cfgRaw||'';
+  let status='Not connected — using local accounts on this device.';
+  if(fb)status='Connected to Firebase project: '+((fb.cfg&&fb.cfg.projectId)||'unknown')+'.';
+  else if(fbInitError)status='Firebase config found but connection failed: '+fbInitError;
+  $('fbStatus').textContent=status;
+  $('fbDetails').open=!!cfgRaw;
+}
+
+/* ================= Derived state ================= */
 function isOpen(i){return i.status!=='paid'}
 function dueToday(i){return isOpen(i)&&validDate(i.next)&&i.next<=today()}
 function missed(i){return isOpen(i)&&!!i.promise&&i.promise<today()}
@@ -647,7 +1187,7 @@ function ageKey(i){
   return '4';
 }
 
-/* ---------- recommendation engine ---------- */
+/* ================= Recommendation engine ================= */
 function recommendation(i){
   if(i.status==='paid')
     return ['Closed','Payment is marked as received. No further collection follow-up is needed.',''];
@@ -706,7 +1246,7 @@ function blockerPill(b){
   return '<span class="pill'+(cls?' '+cls:'')+'">'+esc(b)+'</span>';
 }
 
-/* ---------- rendering ---------- */
+/* ================= Rendering ================= */
 function renderBackup(){
   const banner=$('backupBanner');
   if(!invoices.length){banner.hidden=true;return}
@@ -840,7 +1380,7 @@ function syncCheckAll(){
   cb.indeterminate=!all&&some;
 }
 
-/* ---------- toast ---------- */
+/* ================= Toast ================= */
 function toast(msg,actionLabel,actionFn){
   const el=$('toast');
   el.innerHTML='';
@@ -859,7 +1399,7 @@ function toast(msg,actionLabel,actionFn){
   toastTimer=setTimeout(()=>el.classList.remove('show'),actionLabel?7000:2600);
 }
 
-/* ---------- modal ---------- */
+/* ================= Invoice modal ================= */
 function showModal(i){
   lastFocusModal=document.activeElement;
   editId=i?i.id:null;
@@ -883,50 +1423,8 @@ function closeModal(){
   if(lastFocusModal&&document.contains(lastFocusModal)&&lastFocusModal.offsetParent!==null)lastFocusModal.focus();
   lastFocusModal=null;
 }
-$('addBtn').onclick=()=>showModal();
-$('closeModal').onclick=$('cancelModal').onclick=closeModal;
 
-$('invoiceForm').onsubmit=e=>{
-  e.preventDefault();
-  const o=Object.fromEntries(new FormData(e.target).entries());
-  o.client=String(o.client||'').trim();
-  o.ref=String(o.ref||'').trim();
-  o.amount=Number(o.amount);
-  if(!o.client||!o.ref||!Number.isFinite(o.amount)||o.amount<=0||!validDate(o.due)||!validDate(o.next)){
-    alert('Enter a client, invoice reference, positive amount, due date and next follow-up date.');
-    return;
-  }
-  if(o.promise&&!validDate(o.promise)){alert('Enter a valid promised payment date.');return}
-
-  const duplicate=invoices.find(x=>x.id!==editId&&x.ref.toLowerCase()===o.ref.toLowerCase()&&x.client.toLowerCase()===o.client.toLowerCase());
-  if(duplicate&&!confirm('An invoice with this client and reference already exists. Save another record anyway?'))return;
-
-  const wasId=editId;
-  if(editId){
-    const idx=invoices.findIndex(x=>x.id===editId);
-    if(idx<0)return;
-    invoices[idx]={...invoices[idx],...o,updated:new Date().toISOString()};
-    addHistory(invoices[idx],'Invoice details edited');
-  }else{
-    const item={...o,id:uid(),status:'open',paidAt:'',created:new Date().toISOString(),history:[]};
-    addHistory(item,'Invoice added');
-    invoices.push(item);
-  }
-  if(save()){
-    closeModal();
-    if($('drawer').classList.contains('show')&&activeId===wasId)refreshDetail();
-    toast('Invoice saved');
-  }
-};
-
-$('deleteBtn').onclick=()=>{
-  if(!editId)return;
-  const id=editId;
-  closeModal();
-  softDelete([id]);
-};
-
-/* ---------- detail drawer ---------- */
+/* ================= Detail drawer ================= */
 function fillDetail(i){
   const r=recommendation(i);
   $('detailRef').textContent=i.ref;
@@ -992,6 +1490,437 @@ function closeDrawer(){
   if(lastFocusDrawer&&document.contains(lastFocusDrawer)&&lastFocusDrawer.offsetParent!==null)lastFocusDrawer.focus();
   lastFocusDrawer=null;
 }
+
+/* ================= Bulk actions ================= */
+function softDelete(ids){
+  const removed=invoices.filter(i=>ids.includes(i.id));
+  if(!removed.length)return;
+  const msg=removed.length===1
+    ? 'Delete this invoice permanently from this browser?'
+    : 'Delete '+removed.length+' invoices permanently from this browser?';
+  if(!confirm(msg))return;
+  invoices=invoices.filter(i=>!ids.includes(i.id));
+  ids.forEach(id=>selected.delete(id));
+  if(ids.includes(activeId)){
+    activeId=null;
+    $('drawer').classList.remove('show');
+    syncScrollLock();
+  }
+  save();
+  toast(removed.length+' invoice(s) deleted','Undo',()=>{
+    invoices=invoices.concat(removed);
+    save();
+    toast('Restored');
+  });
+}
+
+/* ================= Focus & scroll lock ================= */
+function syncScrollLock(){
+  const open=[...document.querySelectorAll('.modalback.show,.drawer.show')].length>0;
+  document.body.style.overflow=open?'hidden':'';
+}
+function keepFocus(e,container){
+  if(e.key!=='Tab')return;
+  const nodes=container.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+  const f=[...nodes].filter(el=>el.offsetParent!==null);
+  if(!f.length)return;
+  const first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if($('recoveryModal').classList.contains('show')){e.preventDefault();$('recoveryDone').click();return}
+    if($('settingsModal').classList.contains('show')){e.preventDefault();closeSettings();return}
+    if($('modal').classList.contains('show')){e.preventDefault();closeModal();return}
+    if($('drawer').classList.contains('show')){e.preventDefault();closeDrawer();return}
+  }
+  if(e.key==='Tab'){
+    const shown=[...document.querySelectorAll('.modalback.show .modal, .drawer.show .side')];
+    if(shown.length)keepFocus(e,shown[shown.length-1]);
+  }
+});
+
+/* ================= CSV ================= */
+function csvCell(value){
+  let s=String(value??'');
+  if(/^[\s]*[=+\-@]/.test(s))s="'"+s;
+  return '"'+s.replace(/"/g,'""')+'"';
+}
+const CSV_COLUMNS=['client','ref','amount','currency','due','blocker','promise','next','context','status','paiddate'];
+function parseCSV(input){
+  const rows=[];let row=[],cell='',quoted=false;
+  const s=input.replace(/^\uFEFF/,'');
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(quoted){
+      if(c==='"'&&s[i+1]==='"'){cell+='"';i++}
+      else if(c==='"')quoted=false;
+      else cell+=c;
+    }else if(c==='"')quoted=true;
+    else if(c===','){row.push(cell);cell=''}
+    else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell=''}
+    else if(c==='\r'){if(s[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}
+    else cell+=c;
+  }
+  if(quoted)throw Error('CSV contains an unclosed quoted field.');
+  if(cell.length||row.length){row.push(cell);rows.push(row)}
+  return rows;
+}
+function download(data,name,type){
+  const a=document.createElement('a');
+  const url=URL.createObjectURL(new Blob([data],{type}));
+  a.href=url;a.download=name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* ================= Wire UI: auth ================= */
+document.querySelectorAll('[data-authtab]').forEach(el=>el.onclick=()=>setAuthTab(el.dataset.authtab));
+document.querySelectorAll('.pwtoggle').forEach(btn=>{
+  btn.onclick=()=>{
+    const inp=$(btn.dataset.toggle);
+    if(!inp)return;
+    const show=inp.type==='password';
+    inp.type=show?'text':'password';
+    btn.textContent=show?'Hide':'Show';
+    inp.focus();
+  };
+});
+$('forgotLink').onclick=()=>setAuthTab('reset');
+$('guestLink').onclick=()=>{
+  localStorage.setItem(GUEST_KEY,'1');
+  currentUser=null;
+  afterAuth();
+};
+$('rsLost').onclick=()=>{
+  $('rsLostHint').hidden=false;
+  $('rsDelete').hidden=false;
+};
+$('rsDelete').onclick=()=>{
+  const email=$('rsEmail').value.trim().toLowerCase();
+  if(!email){authNotice('Enter the account email first.','error');return}
+  const accounts=getAccounts();
+  const acc=accounts.find(a=>a.email.toLowerCase()===email);
+  if(!acc){authNotice('No local account found with that email on this device.','error');return}
+  if(!confirm('Delete the local account for '+acc.email+' and all of its invoice data on this device? This cannot be undone.'))return;
+  setAccounts(accounts.filter(a=>a.id!==acc.id));
+  localStorage.removeItem('collectflow.data.'+acc.id);
+  $('rsDelete').hidden=true;
+  $('rsLostHint').hidden=true;
+  authNotice('Local account deleted. You can create a new account or restore from a backup.','ok');
+};
+
+$('signinForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!bootDone){authNotice('Still connecting… try again in a moment.','error');return}
+  authNotice('');
+  const email=$('siEmail').value.trim();
+  const pass=$('siPass').value;
+  const remember=$('siRemember').checked;
+  if(!email||!pass){authNotice('Enter your email and password.','error');return}
+  const btn=e.submitter||$('signinForm').querySelector('button[type=submit]');
+  setBusy(btn,true);
+  try{
+    if(authMode==='firebase'){
+      const {setPersistence,browserLocalPersistence,browserSessionPersistence,signInWithEmailAndPassword}=fb.authMod;
+      await setPersistence(fb.auth,remember?browserLocalPersistence:browserSessionPersistence);
+      await signInWithEmailAndPassword(fb.auth,email,pass);
+      // onAuthStateChanged handles the rest
+    }else{
+      const acc=getAccounts().find(a=>a.email.toLowerCase()===email.toLowerCase());
+      if(!acc)throw Error('No account found with that email on this device.');
+      if(!(await verifyPassword(pass,acc)))throw Error('Incorrect password.');
+      localStorage.removeItem(GUEST_KEY);
+      setSession({accountId:acc.id},remember);
+      currentUser={id:acc.id,name:acc.name||email.split('@')[0],email:acc.email,mode:'local',createdAt:acc.createdAt||''};
+      afterAuth();
+      toast('Signed in');
+    }
+  }catch(err){
+    authNotice(fbMessage(err),'error');
+  }finally{setBusy(btn,false)}
+});
+
+$('signupForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!bootDone){authNotice('Still connecting… try again in a moment.','error');return}
+  authNotice('');
+  const name=$('suName').value.trim();
+  const email=$('suEmail').value.trim();
+  const pass=$('suPass').value;
+  const pass2=$('suPass2').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authNotice('Enter a valid email address.','error');return}
+  if(pass.length<8){authNotice('Password must be at least 8 characters.','error');return}
+  if(pass!==pass2){authNotice('Passwords do not match.','error');return}
+  const btn=$('signupForm').querySelector('button[type=submit]');
+  setBusy(btn,true);
+  try{
+    if(authMode==='firebase'){
+      const {createUserWithEmailAndPassword,updateProfile}=fb.authMod;
+      const cred=await createUserWithEmailAndPassword(fb.auth,email,pass);
+      if(name)await updateProfile(cred.user,{displayName:name});
+      localStorage.removeItem(GUEST_KEY);
+      // onAuthStateChanged → afterAuth
+    }else{
+      const accounts=getAccounts();
+      if(accounts.some(a=>a.email.toLowerCase()===email.toLowerCase()))
+        throw Error('An account with this email already exists. Sign in instead.');
+      const salt=randomHex(16);
+      const hash=await hashPassword(pass,salt);
+      const recovery=generateRecoveryCode();
+      const recoveryHash=await hashPassword(normalizeRecovery(recovery),salt);
+      const acc={
+        id:'acc-'+randomHex(8),
+        name:name||email.split('@')[0],
+        email,
+        salt,hash,recoveryHash,
+        createdAt:new Date().toISOString()
+      };
+      accounts.push(acc);
+      setAccounts(accounts);
+      localStorage.removeItem(GUEST_KEY);
+      setSession({accountId:acc.id},true);
+      currentUser={id:acc.id,name:acc.name,email:acc.email,mode:'local',createdAt:acc.createdAt};
+      afterAuth();
+      showRecovery(recovery);
+    }
+  }catch(err){
+    authNotice(fbMessage(err),'error');
+  }finally{setBusy(btn,false)}
+});
+
+$('resetForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!bootDone){authNotice('Still connecting… try again in a moment.','error');return}
+  authNotice('');
+  const email=$('rsEmail').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authNotice('Enter a valid email address.','error');return}
+  const btn=e.submitter||$('rsSubmit');
+  setBusy(btn,true);
+  try{
+    if(authMode==='firebase'){
+      const {sendPasswordResetEmail}=fb.authMod;
+      await sendPasswordResetEmail(fb.auth,email);
+      authNotice('If an account exists for '+email+', a password reset link has been sent. Check your inbox and spam folder.','ok');
+      return;
+    }
+    const code=normalizeRecovery($('rsCode').value);
+    const pass=$('rsPass').value, pass2=$('rsPass2').value;
+    if(!code){authNotice('Enter your recovery code.','error');return}
+    if(pass.length<8){authNotice('New password must be at least 8 characters.','error');return}
+    if(pass!==pass2){authNotice('Passwords do not match.','error');return}
+    const accounts=getAccounts();
+    const acc=accounts.find(a=>a.email.toLowerCase()===email.toLowerCase());
+    if(!acc)throw Error('No local account found with that email on this device.');
+    if(!(await verifyPassword(code,{salt:acc.salt,hash:acc.recoveryHash})))
+      throw Error('Recovery code is incorrect.');
+    acc.hash=await hashPassword(pass,acc.salt);
+    setAccounts(accounts);
+    $('resetForm').reset();
+    setAuthTab('signin');
+    authNotice('Password updated. Sign in with your new password.','ok');
+  }catch(err){
+    authNotice(fbMessage(err),'error');
+  }finally{setBusy(btn,false)}
+});
+
+$('copyRecovery').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('recoveryCodeText').textContent);
+    toast('Recovery code copied');
+  }catch{toast('Clipboard unavailable — write it down')}
+};
+$('recoveryDone').onclick=()=>{
+  $('recoveryModal').classList.remove('show');
+  syncScrollLock();
+  toast('Recovery code saved');
+};
+
+/* ================= Wire UI: account chip & settings ================= */
+$('accountBtn').onclick=()=>{
+  if(!currentUser){
+    localStorage.removeItem(GUEST_KEY);
+    showAuth('signin');
+    return;
+  }
+  openSettings();
+};
+$('closeSettings').onclick=$('closeSettings2').onclick=closeSettings;
+
+$('saveName').onclick=async()=>{
+  if(!currentUser)return;
+  const name=$('setName').value.trim();
+  if(!name){alert('Enter a display name.');return}
+  try{
+    if(currentUser.mode==='firebase'){
+      const {updateProfile}=fb.authMod;
+      await updateProfile(fb.auth.currentUser,{displayName:name});
+      currentUser.name=name;
+    }else{
+      const accounts=getAccounts();
+      const acc=accounts.find(a=>a.id===currentUser.id);
+      if(acc){acc.name=name;setAccounts(accounts)}
+      currentUser.name=name;
+    }
+    updateAccountChip();renderSettings();toast('Name updated');
+  }catch(err){alert(fbMessage(err))}
+};
+
+$('changePass').onclick=async()=>{
+  if(!currentUser)return;
+  const cur=$('curPass').value, np=$('newPass').value, np2=$('newPass2').value;
+  if(!cur){alert('Enter your current password.');return}
+  if(np.length<8){alert('New password must be at least 8 characters.');return}
+  if(np!==np2){alert('New passwords do not match.');return}
+  try{
+    if(currentUser.mode==='firebase'){
+      const {EmailAuthProvider,reauthenticateWithCredential,updatePassword}=fb.authMod;
+      const cred=EmailAuthProvider.credential(currentUser.email,cur);
+      await reauthenticateWithCredential(fb.auth.currentUser,cred);
+      await updatePassword(fb.auth.currentUser,np);
+    }else{
+      const accounts=getAccounts();
+      const acc=accounts.find(a=>a.id===currentUser.id);
+      if(!acc)throw Error('Account not found.');
+      if(!(await verifyPassword(cur,acc)))throw Error('Current password is incorrect.');
+      acc.hash=await hashPassword(np,acc.salt);
+      setAccounts(accounts);
+    }
+    $('curPass').value='';$('newPass').value='';$('newPass2').value='';
+    toast('Password updated');
+  }catch(err){alert(fbMessage(err))}
+};
+
+$('regenRecovery').onclick=async()=>{
+  if(!currentUser||currentUser.mode!=='local')return;
+  const pass=$('regenPass').value;
+  if(!pass){alert('Enter your current password.');return}
+  const accounts=getAccounts();
+  const acc=accounts.find(a=>a.id===currentUser.id);
+  if(!acc)return;
+  if(!(await verifyPassword(pass,acc))){alert('Incorrect password.');return}
+  const code=generateRecoveryCode();
+  acc.recoveryHash=await hashPassword(normalizeRecovery(code),acc.salt);
+  setAccounts(accounts);
+  $('regenPass').value='';
+  showRecovery(code);
+};
+
+$('saveFb').onclick=()=>{
+  const raw=$('fbConfigInput').value.trim();
+  if(!raw){alert('Paste your Firebase web config JSON first.');return}
+  let cfg;
+  try{
+    cfg=JSON.parse(raw.replace(/^const\s+firebaseConfig\s*=\s*/,'').replace(/;$/,''));
+  }catch{
+    alert('That does not look like valid JSON. Paste the object exactly as shown in Firebase: {"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}');
+    return;
+  }
+  if(!cfg.apiKey||!cfg.authDomain||!cfg.projectId||!cfg.appId){
+    alert('Config needs apiKey, authDomain, projectId and appId.');
+    return;
+  }
+  localStorage.setItem(FIREBASE_KEY,JSON.stringify(cfg));
+  if(confirm('Firebase config saved. Reload now to connect and use Firebase accounts?'))location.reload();
+};
+$('clearFb').onclick=()=>{
+  if(!confirm('Disconnect Firebase and switch back to local accounts? Cloud data is not deleted.'))return;
+  localStorage.removeItem(FIREBASE_KEY);
+  location.reload();
+};
+
+$('deleteAccountBtn').onclick=async()=>{
+  if(!currentUser)return;
+  if(!confirm('Delete this account and all of its invoice data permanently? This cannot be undone.'))return;
+  const uidToDelete=currentUser.id;
+  try{
+    if(currentUser.mode==='firebase'){
+      const {deleteUser}=fb.authMod;
+      const {deleteDoc,doc}=fb.fsMod;
+      try{await deleteDoc(doc(fb.db,'users',uidToDelete))}catch{}
+      await deleteUser(fb.auth.currentUser);
+      localStorage.removeItem('collectflow.data.'+uidToDelete);
+      localStorage.removeItem('collectflow.cloudBackup.'+uidToDelete);
+      closeSettings();
+      toast('Account deleted');
+    }else{
+      const pass=prompt('Enter your password to confirm account deletion:');
+      if(pass===null)return;
+      const accounts=getAccounts();
+      const acc=accounts.find(a=>a.id===uidToDelete);
+      if(!acc)return;
+      if(!(await verifyPassword(pass,acc))){alert('Incorrect password. Account not deleted.');return}
+      setAccounts(accounts.filter(a=>a.id!==uidToDelete));
+      localStorage.removeItem('collectflow.data.'+uidToDelete);
+      clearSession();
+      localStorage.removeItem(GUEST_KEY);
+      closeSettings();
+      currentUser=null;invoices=[];selected.clear();
+      showAuth('signin');
+      toast('Account deleted');
+    }
+  }catch(err){alert(fbMessage(err))}
+};
+
+$('signOutBtn').onclick=async()=>{
+  closeSettings();
+  try{
+    if(authMode==='firebase'&&fb){await fb.authMod.signOut(fb.auth)}
+  }catch{}
+  clearSession();
+  localStorage.removeItem(GUEST_KEY);
+  currentUser=null;invoices=[];selected.clear();activeId=null;
+  showAuth('signin');
+};
+
+/* ================= Wire UI: invoice app ================= */
+$('addBtn').onclick=()=>showModal();
+$('closeModal').onclick=$('cancelModal').onclick=closeModal;
+
+$('invoiceForm').onsubmit=e=>{
+  e.preventDefault();
+  if(!currentUser&&localStorage.getItem(GUEST_KEY)!=='1')return;
+  const o=Object.fromEntries(new FormData(e.target).entries());
+  o.client=String(o.client||'').trim();
+  o.ref=String(o.ref||'').trim();
+  o.amount=Number(o.amount);
+  if(!o.client||!o.ref||!Number.isFinite(o.amount)||o.amount<=0||!validDate(o.due)||!validDate(o.next)){
+    alert('Enter a client, invoice reference, positive amount, due date and next follow-up date.');
+    return;
+  }
+  if(o.promise&&!validDate(o.promise)){alert('Enter a valid promised payment date.');return}
+
+  const duplicate=invoices.find(x=>x.id!==editId&&x.ref.toLowerCase()===o.ref.toLowerCase()&&x.client.toLowerCase()===o.client.toLowerCase());
+  if(duplicate&&!confirm('An invoice with this client and reference already exists. Save another record anyway?'))return;
+
+  const wasId=editId;
+  if(editId){
+    const idx=invoices.findIndex(x=>x.id===editId);
+    if(idx<0)return;
+    invoices[idx]={...invoices[idx],...o,updated:new Date().toISOString()};
+    addHistory(invoices[idx],'Invoice details edited');
+  }else{
+    const item={...o,id:uid(),status:'open',paidAt:'',created:new Date().toISOString(),history:[]};
+    addHistory(item,'Invoice added');
+    invoices.push(item);
+  }
+  if(save()){
+    closeModal();
+    if($('drawer').classList.contains('show')&&activeId===wasId)refreshDetail();
+    toast('Invoice saved');
+  }
+};
+
+$('deleteBtn').onclick=()=>{
+  if(!editId)return;
+  const id=editId;
+  closeModal();
+  softDelete([id]);
+};
+
 $('closeDrawer').onclick=$('closeDetailBtn').onclick=closeDrawer;
 $('editInvoiceBtn').onclick=()=>{const i=invoices.find(x=>x.id===activeId);if(i)showModal(i)};
 
@@ -1035,7 +1964,6 @@ $('saveUpdate').onclick=()=>{
   if(save()){refreshDetail();toast('Workflow updated')}
 };
 
-/* ---------- bulk actions ---------- */
 $('checkAll').onchange=e=>{
   if(e.target.checked)list.forEach(i=>selected.add(i.id));
   else list.forEach(i=>selected.delete(i.id));
@@ -1067,56 +1995,6 @@ $('bulkDateBtn').onclick=()=>{
 };
 $('bulkDelete').onclick=()=>softDelete([...selected]);
 
-function softDelete(ids){
-  const removed=invoices.filter(i=>ids.includes(i.id));
-  if(!removed.length)return;
-  const msg=removed.length===1
-    ? 'Delete this invoice permanently from this browser?'
-    : 'Delete '+removed.length+' invoices permanently from this browser?';
-  if(!confirm(msg))return;
-  invoices=invoices.filter(i=>!ids.includes(i.id));
-  ids.forEach(id=>selected.delete(id));
-  if(ids.includes(activeId)){
-    activeId=null;
-    $('drawer').classList.remove('show');
-    syncScrollLock();
-  }
-  save();
-  toast(removed.length+' invoice(s) deleted','Undo',()=>{
-    invoices=invoices.concat(removed);
-    save();
-    toast('Restored');
-  });
-}
-
-/* ---------- focus & scroll lock ---------- */
-function syncScrollLock(){
-  const open=$('modal').classList.contains('show')||$('drawer').classList.contains('show');
-  document.body.style.overflow=open?'hidden':'';
-}
-function keepFocus(e,container){
-  if(e.key!=='Tab')return;
-  const nodes=container.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
-  const f=[...nodes].filter(el=>el.offsetParent!==null);
-  if(!f.length)return;
-  const first=f[0],last=f[f.length-1];
-  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
-}
-document.addEventListener('keydown',e=>{
-  const modalOpen=$('modal').classList.contains('show');
-  const drawerOpen=$('drawer').classList.contains('show');
-  if(e.key==='Escape'){
-    if(modalOpen){e.preventDefault();closeModal();return}
-    if(drawerOpen){e.preventDefault();closeDrawer();return}
-  }
-  if(e.key==='Tab'){
-    if(modalOpen)keepFocus(e,$('modalPanel'));
-    else if(drawerOpen)keepFocus(e,$('drawerPanel'));
-  }
-});
-
-/* ---------- sorting & filters ---------- */
 document.querySelectorAll('.sortbtn').forEach(b=>{
   b.onclick=()=>{
     const k=b.dataset.sort;
@@ -1127,14 +2005,12 @@ document.querySelectorAll('.sortbtn').forEach(b=>{
 $('search').oninput=render;
 $('filter').onchange=render;
 
-/* ---------- backup banner ---------- */
 $('backupExport').onclick=()=>$('exportBtn').click();
 $('backupDismiss').onclick=()=>{
   try{localStorage.setItem(SNOOZE_KEY,String(Date.now()))}catch{}
   renderBackup();
 };
 
-/* ---------- demo data ---------- */
 $('demoBtn').onclick=()=>{
   if(invoices.length&&!confirm('Add fictional demo records alongside your current records?'))return;
   const d=today();
@@ -1152,13 +2028,6 @@ $('demoBtn').onclick=()=>{
   if(save())toast('Fictional demo records added');
 };
 
-/* ---------- CSV export / import ---------- */
-function csvCell(value){
-  let s=String(value??'');
-  if(/^[\s]*[=+\-@]/.test(s))s="'"+s;
-  return '"'+s.replace(/"/g,'""')+'"';
-}
-const CSV_COLUMNS=['client','ref','amount','currency','due','blocker','promise','next','context','status','paiddate'];
 $('exportBtn').onclick=()=>{
   const csv=[CSV_COLUMNS.join(','),...invoices.map(i=>CSV_COLUMNS.map(k=>csvCell(
     k==='paiddate'?i.paidAt:i[k]
@@ -1232,44 +2101,80 @@ $('fileInput').onchange=async e=>{
   }
 };
 
-function parseCSV(input){
-  const rows=[];let row=[],cell='',quoted=false;
-  const s=input.replace(/^\uFEFF/,'');
-  for(let i=0;i<s.length;i++){
-    const c=s[i];
-    if(quoted){
-      if(c==='"'&&s[i+1]==='"'){cell+='"';i++}
-      else if(c==='"')quoted=false;
-      else cell+=c;
-    }else if(c==='"')quoted=true;
-    else if(c===','){row.push(cell);cell=''}
-    else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell=''}
-    else if(c==='\r'){if(s[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}
-    else cell+=c;
-  }
-  if(quoted)throw Error('CSV contains an unclosed quoted field.');
-  if(cell.length||row.length){row.push(cell);rows.push(row)}
-  return rows;
-}
-
-function download(data,name,type){
-  const a=document.createElement('a');
-  const url=URL.createObjectURL(new Blob([data],{type}));
-  a.href=url;a.download=name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-/* ---------- print ---------- */
 $('printBtn').onclick=()=>{
   $('printMeta').textContent='Generated '+today()+' · '+list.length+' invoice(s) shown · '+sumLabel(list.filter(isOpen))+' outstanding';
   window.print();
 };
 
-/* ---------- boot ---------- */
-render();
+/* ================= Boot ================= */
+async function boot(){
+  try{
+    const raw=localStorage.getItem(FIREBASE_KEY);
+    if(raw){
+      let ok=false;
+      try{
+        const cfg=JSON.parse(raw);
+        if(!cfg||!cfg.apiKey||!cfg.projectId||!cfg.appId)throw Error('Incomplete Firebase config');
+        await initFirebase(cfg);
+        ok=true;
+      }catch(err){
+        fb=null;
+        fbInitError=(err&&err.message)||'Could not connect';
+        console.warn('Firebase init failed:',err);
+      }
+      if(ok){
+        authMode='firebase';
+        const {onAuthStateChanged}=fb.authMod;
+        fb.unsub=onAuthStateChanged(fb.auth,user=>{
+          if(user){
+            localStorage.removeItem(GUEST_KEY);
+            currentUser={
+              id:user.uid,
+              name:user.displayName||(user.email||'client').split('@')[0],
+              email:user.email||'',
+              mode:'firebase',
+              createdAt:(user.metadata&&user.metadata.creationTime)||''
+            };
+            afterAuth();
+          }else{
+            currentUser=null;
+            if(localStorage.getItem(GUEST_KEY)==='1')afterAuth();
+            else showAuth('signin');
+          }
+        });
+        return;
+      }
+      authMode='local';
+    }
+
+    if(localStorage.getItem(GUEST_KEY)==='1'){
+      currentUser=null;
+      afterAuth();
+      return;
+    }
+    const s=getSession();
+    if(s&&s.accountId){
+      const acc=getAccounts().find(a=>a.id===s.accountId);
+      if(acc){
+        currentUser={
+          id:acc.id,
+          name:acc.name||acc.email.split('@')[0],
+          email:acc.email,
+          mode:'local',
+          createdAt:acc.createdAt||''
+        };
+        afterAuth();
+        return;
+      }
+    }
+    showAuth('signin');
+    if(fbInitError)authNotice('Firebase connection failed: '+fbInitError+'. Using local mode.','error');
+  }finally{
+    bootDone=true;
+  }
+}
+
+boot();
 </script>
 </body>
 </html>
