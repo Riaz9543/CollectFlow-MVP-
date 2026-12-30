@@ -340,6 +340,33 @@ tbody tr.overdue td.cell-due{color:var(--danger);font-weight:650}
   .stats{grid-template-columns:repeat(6,1fr)}
   .aging{grid-template-columns:repeat(5,1fr)}
 }
+
+/* Mobile usability patch — keep names readable and shorten the dashboard. */
+@media(max-width:720px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .aging{grid-template-columns:repeat(2,minmax(0,1fr));}
+  tbody tr{display:grid;grid-template-columns:22px minmax(120px,1fr) auto;gap:9px 10px;align-items:start;}
+  td.cbx{grid-column:1;grid-row:1 / span 2;flex:none;}
+  td.cell-main{grid-column:2;grid-row:1;min-width:0;width:auto;flex:none;}
+  td.cell-main .client{overflow-wrap:break-word;word-break:normal;hyphens:auto;line-height:1.35;}
+  td.cell-main .sub{overflow-wrap:normal;word-break:normal;}
+  td.amount{grid-column:3;grid-row:1;text-align:right;white-space:nowrap;flex:none;}
+  td.cell-due{grid-column:2;grid-row:2;flex:none;}
+  td.cell-blocker{grid-column:3;grid-row:2;margin-left:0;text-align:right;flex:none;}
+  td.cell-next{grid-column:1 / -1;grid-row:3;min-width:0;flex:none;}
+  td.cell-actions{grid-column:1 / -1;grid-row:4;display:flex;flex:none;}
+}
+@media(max-width:420px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .aging{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .actions{grid-template-columns:1fr 1fr;}
+  .actions .primary{grid-column:1/-1;}
+  .stat{min-width:0;}
+  .stat strong{font-size:clamp(16px,5vw,20px);}
+  .age{min-width:0;}
+  tbody tr{grid-template-columns:20px minmax(105px,1fr) auto;padding:12px;gap:8px;}
+}
+
 </style>
 </head>
 <body>
