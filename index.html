@@ -733,6 +733,15 @@ const EXPORT_KEY='collectflow.lastExport';
 const SNOOZE_KEY='collectflow.backupSnooze';
 const FB_VERSION='10.12.5';
 const FB_BASE='https://www.gstatic.com/firebasejs/'+FB_VERSION+'/';
+const DEFAULT_FIREBASE_CONFIG={
+  apiKey:'AIzaSyAouq5Cqd5ITosMXf05EcRpwTiMUrVD3Ks',
+  authDomain:'invoices-41790.firebaseapp.com',
+  projectId:'invoices-41790',
+  storageBucket:'invoices-41790.firebasestorage.app',
+  messagingSenderId:'669643486887',
+  appId:'1:669643486887:web:4462295facdbeb06958d82',
+  measurementId:'G-QSZCHKRSME'
+};
 
 const BLOCKERS=['No response','Promised date','Approval pending','Missing document','Disputed','Partial payment','Other'];
 const CURRENCIES=['USD','EUR','GBP','BDT','INR','CAD','AUD'];
@@ -1088,6 +1097,14 @@ async function initFirebase(cfg){
   const app=appMod.initializeApp(cfg);
   const auth=authMod.getAuth(app);
   const db=fsMod.getFirestore(app);
+  // Analytics is optional: keep authentication and Firestore working if the
+  // browser blocks analytics or does not support the required APIs.
+  try{
+    const analyticsMod=await import(FB_BASE+'firebase-analytics.js');
+    if(await analyticsMod.isSupported())analyticsMod.getAnalytics(app);
+  }catch(err){
+    console.info('Firebase Analytics unavailable:',err);
+  }
   fb={appMod,authMod,fsMod,app,auth,db,cfg};
   return fb;
 }
@@ -2109,7 +2126,7 @@ $('printBtn').onclick=()=>{
 /* ================= Boot ================= */
 async function boot(){
   try{
-    const raw=localStorage.getItem(FIREBASE_KEY);
+    const raw=localStorage.getItem(FIREBASE_KEY)||JSON.stringify(DEFAULT_FIREBASE_CONFIG);
     if(raw){
       let ok=false;
       try{
