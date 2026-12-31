@@ -51,4 +51,4 @@ Cloud backup is deliberately disabled in the app. The previous source contained 
 
 ## Validation
 
-This is an early local-first MVP. It is not market-validated or production-certified. The proposed US$9 early-access price is only a hypothesis and should not be treated as validated demand or published as a confirmed offer before customer testing.
+This is an early local-first MVP. It is not market-validated or production-certified. No paid cloud-backup price is currently active. Pricing should be decided only after secure backup is working and early users confirm that cross-device restore is valuable.
