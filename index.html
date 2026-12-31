@@ -733,15 +733,9 @@ const EXPORT_KEY='collectflow.lastExport';
 const SNOOZE_KEY='collectflow.backupSnooze';
 const FB_VERSION='10.12.5';
 const FB_BASE='https://www.gstatic.com/firebasejs/'+FB_VERSION+'/';
-const DEFAULT_FIREBASE_CONFIG={
-  apiKey:'AIzaSyAouq5Cqd5ITosMXf05EcRpwTiMUrVD3Ks',
-  authDomain:'invoices-41790.firebaseapp.com',
-  projectId:'invoices-41790',
-  storageBucket:'invoices-41790.firebasestorage.app',
-  messagingSenderId:'669643486887',
-  appId:'1:669643486887:web:4462295facdbeb06958d82',
-  measurementId:'G-QSZCHKRSME'
-};
+// No Firebase project is hard-coded. Configure a dedicated CollectFlow
+// Firebase project only after its ownership and isolation have been verified.
+const DEFAULT_FIREBASE_CONFIG=null;
 
 const BLOCKERS=['No response','Promised date','Approval pending','Missing document','Disputed','Partial payment','Other'];
 const CURRENCIES=['USD','EUR','GBP','BDT','INR','CAD','AUD'];
@@ -1155,31 +1149,7 @@ function renderSettings(){
   $('regenPass').value='';
 
   const cs=$('cloudSection');
-  if(u.mode==='firebase'){
-    const last=localStorage.getItem('collectflow.cloudBackup.'+u.id);
-    cs.innerHTML='<p class="hint" style="margin-top:0">Back up your invoice list to Firestore under your account. Last backup: '
-      +(last?esc(new Date(last).toLocaleString()):'never')+'.</p>'
-      +'<div class="settingsactions"><button class="secondary" id="cloudBackupBtn" type="button">Back up now</button><button class="secondary" id="cloudRestoreBtn" type="button">Restore latest</button></div>'
-      +'<p class="hint"><b>Plan status:</b> billing verification is not connected in this static build. Wire Whop subscription checks on a server before charging for cloud backup.</p>';
-    $('cloudBackupBtn').onclick=async()=>{
-      const btn=$('cloudBackupBtn');setBusy(btn,true);
-      try{
-        await cloudBackup();
-        localStorage.setItem('collectflow.cloudBackup.'+currentUser.id,new Date().toISOString());
-        renderSettings();toast('Backed up to cloud');
-      }catch(err){alert(fbMessage(err))}
-      finally{setBusy(btn,false)}
-    };
-    $('cloudRestoreBtn').onclick=async()=>{
-      if(!confirm('Replace the invoices on this device with the latest cloud backup?'))return;
-      const btn=$('cloudRestoreBtn');setBusy(btn,true);
-      try{await cloudRestore();renderSettings();toast('Restored from cloud backup')}
-      catch(err){alert(fbMessage(err))}
-      finally{setBusy(btn,false)}
-    };
-  }else{
-    cs.innerHTML='<p class="hint" style="margin-top:0">Cloud backup works with a Firebase account. Connect a Firebase project below, create or sign in with an account, then back up from here. Local accounts stay offline only.</p>';
-  }
+  cs.innerHTML='<p class="hint" style="margin-top:0"><b>Cloud backup is not enabled yet.</b> The free plan stores invoices locally on this device. Firebase backup will appear here after a dedicated CollectFlow project, user-isolation rules and server-side Whop membership verification have been configured and tested. Do not connect a personal or another product\'s Firebase project.</p>';
 
   const cfgRaw=localStorage.getItem(FIREBASE_KEY);
   $('fbConfigInput').value=cfgRaw||'';
@@ -2126,7 +2096,7 @@ $('printBtn').onclick=()=>{
 /* ================= Boot ================= */
 async function boot(){
   try{
-    const raw=localStorage.getItem(FIREBASE_KEY)||JSON.stringify(DEFAULT_FIREBASE_CONFIG);
+    const raw=localStorage.getItem(FIREBASE_KEY)||'';
     if(raw){
       let ok=false;
       try{
