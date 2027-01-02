@@ -26,7 +26,7 @@ Open `index.html` in a modern browser such as Chrome, Edge, Firefox or Safari. U
 
 ## Get CollectFlow
 
-- **Free access on Whop:** https://whop.com/checkout/ch_fS2htiSBoxk44mH/
+- **Free access on Whop:** https://whop.com/checkout/plan_0Gh526wxWdFBG
 - **Open the app:** https://riaz9543.github.io/CollectFlow-MVP-/
 
 The currently visible Whop offer is free access for local invoice tracking and CSV import/export. Cloud backup is not yet available for purchase; no paid backup plan is currently active.
